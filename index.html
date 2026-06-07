@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高橋 知樹 | ポートフォリオ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Swiper CSS (Slider) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans JP', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        neon: {
+                            cyan: '#00f3ff',
+                            pink: '#ff003c',
+                            purple: '#bc13fe'
+                        },
+                        dark: {
+                            900: '#0a0a0a',
+                            800: '#141414',
+                            700: '#1f1f1f'
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'text-shimmer': 'text-shimmer 2.5s ease-out infinite alternate',
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        'text-shimmer': {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '100%': { backgroundPosition: '100% 50%' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        /* Neon text shadow */
+        .text-glow-cyan {
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.7), 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00f3ff; }
+
+        #particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.6;
+        }
+        
+        /* Ensure content is always visible (fix for the black screen issue) */
+        .always-visible {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-neon-pink selection:text-white relative always-visible">
+
+    <!-- Background Glow Effects -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-neon-purple/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob"></div>
+        <div class="absolute top-[20%] right-[-10%] w-96 h-96 bg-neon-cyan/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-[-20%] left-[20%] w-96 h-96 bg-neon-pink/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-display font-bold text-xl tracking-wider hover:text-neon-cyan transition-colors">T.TAKAHASHI</a>
+            <div class="hidden md:flex space-x-8 text-sm font-bold tracking-widest text-gray-400">
+                <a href="#about" class="hover:text-white hover:text-glow-cyan transition-all">ABOUT</a>
+                <a href="#skills" class="hover:text-white hover:text-glow-cyan transition-all">SKILLS</a>
+                <a href="#works" class="hover:text-white hover:text-glow-cyan transition-all">WORKS</a>
+                <a href="#contact" class="px-4 py-1 border border-neon-cyan text-neon-cyan rounded-full hover:bg-neon-cyan hover:text-black transition-all">HIRE ME</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-white">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <canvas id="particle-canvas"></canvas>
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto animate-fade-in">
+            <h2 class="text-neon-cyan font-display tracking-[0.3em] text-sm md:text-lg mb-4 font-bold uppercase">Management x Tech x AI</h2>
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-black mb-6 leading-tight">
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-500">TOMOKI</span>
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan via-blue-500 to-neon-purple animate-text-shimmer bg-[length:200%_auto]">TAKAHASHI</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
+                自衛隊21年の圧倒的な実行力と、最新AI・IT技術を融合。<br class="hidden md:block">
+                課題解決からシステム構築まで、ビジネスを加速させるデジタル・プロデューサー。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#works" class="group relative px-8 py-4 bg-white text-black font-bold rounded-none overflow-hidden transform hover:scale-105 transition-all">
+                    <span class="relative z-10 flex items-center gap-2">View Projects <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i></span>
+                    <div class="absolute inset-0 bg-neon-cyan transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out z-0"></div>
+                </a>
+                <a href="#contact" class="px-8 py-4 bg-transparent border border-gray-600 text-white font-bold hover:border-neon-pink hover:text-neon-pink transition-all transform hover:scale-105">
+                    Contact Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative z-10 bg-dark-900/80">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-16 items-center">
+                <div class="md:w-1/2">
+                    <!-- Tech-looking decorative element -->
+                    <div class="relative w-full aspect-square max-w-md mx-auto">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-neon-cyan to-neon-purple rounded-full blur-2xl opacity-20 animate-pulse"></div>
+                        <div class="relative w-full h-full glass rounded-2xl flex flex-col items-center justify-center border border-neon-cyan/30 overflow-hidden group">
+                            <div class="absolute inset-0 bg-[url('https://placehold.co/600x600/141414/00f3ff?text=Profile+Image')] bg-cover bg-center opacity-70"></div>
+                            <div class="z-10 text-center p-6 bg-black/80 backdrop-blur-sm w-full absolute bottom-0 border-t border-white/10">
+                                <h3 class="font-display font-bold text-neon-cyan">Tomoki Takahashi</h3>
+                                <p class="text-sm text-gray-300">Digital Creator / Builder</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating badges -->
+                        <div class="absolute -top-6 -right-6 glass p-4 rounded-xl border-t border-l border-neon-pink/50 animate-bounce" style="animation-duration: 3s;">
+                            <span class="block text-3xl font-display font-bold text-neon-pink">20+</span>
+                            <span class="text-xs text-gray-400">Years Experience</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-sm font-display text-neon-cyan tracking-[0.2em] mb-2">ABOUT ME</h2>
+                    <h3 class="text-3xl md:text-5xl font-bold mb-6">不測の事態にも動じない、<br>結果にコミットする開発力。</h3>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        航空自衛隊での21年間にわたる厳格な組織管理・危機管理経験をベースに、ITおよびBPO業界で多国籍チームのマネジメントやプロセス最適化を推進してきました。<br><br>
+                        現在は、長年培った「遂行力」と、生成AIやPythonといった「最新テクノロジー」を掛け合わせ、業務効率化ツールからFX自動売買システム（EA）のプロトタイプ構築まで、ビジネスの課題を直接解決するシステム・コンテンツ制作を行っています。
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <div class="p-2 bg-neon-cyan/10 rounded-lg text-neon-cyan"><i data-lucide="check-circle" class="w-5 h-5"></i></div>
+                            <span>自衛隊仕込みの強靭なプロジェクト完遂力</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="p-2 bg-neon-purple/10 rounded-lg text-neon-purple"><i data-lucide="check-circle" class="w-5 h-5"></i></div>
+                            <span>BPO拠点における大規模な運用改善実績</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="p-2 bg-neon-pink/10 rounded-lg text-neon-pink"><i data-lucide="check-circle" class="w-5 h-5"></i></div>
+                            <span>AIツール（Gemini等）を駆使した高速プロトタイピング</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 relative z-10 border-t border-white/5 bg-dark-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-display text-neon-pink tracking-[0.2em] mb-2">CORE SKILLS</h2>
+                <h3 class="text-3xl md:text-4xl font-bold">提供できる価値</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Skill Card 1 -->
+                <div class="glass p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 group">
+                    <div class="w-14 h-14 bg-neon-cyan/10 rounded-xl flex items-center justify-center text-neon-cyan mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="terminal" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">AI & Python 開発</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        LLMを用いたプロンプトエンジニアリングや、PythonによるAPI連携、データ処理、業務自動化スクリプトの作成。
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="text-xs px-2 py-1 bg-white/5 border border-white/10 rounded text-gray-300">Python</span>
+                        <span class="text-xs px-2 py-1 bg-white/5 border border-white/10 rounded text-gray-300">Prompt Engineering</span>
+                    </div>
+                </div>
+
+                <!-- Skill Card 2 -->
+                <div class="glass p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 group border-neon-purple/20 shadow-[0_0_15px_rgba(188,19,254,0.1)]">
+                    <div class="w-14 h-14 bg-neon-purple/10 rounded-xl flex items-center justify-center text-neon-purple mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="trending-up" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">金融システム (EA)</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        MetaTrader 5 (MQL5) や Python を利用したFX自動売買ボットの開発。ロジックのプログラム化やAPIトレードの実装。
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="text-xs px-2 py-1 bg-white/5 border border-white/10 rounded text-gray-300">MQL5</span>
+                        <span class="text-xs px-2 py-1 bg-white/5 border border-white/10 rounded text-gray-300">Algorithmic Trading</span>
+                    </div>
+                </div>
+
+                <!-- Skill Card 3 -->
+                <div class="glass p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 group">
+                    <div class="w-14 h-14 bg-neon-pink/10 rounded-xl flex items-center justify-center text-neon-pink mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="users" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">BPOマネジメント</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        数千人規模のコンタクトセンターにおけるプロセス最適化、多国籍チームのマネジメント、デジタルツール導入による効率化。
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="text-xs px-2 py-1 bg-white/5 border border-white/10 rounded text-gray-300">Project Management</span>
+                        <span class="text-xs px-2 py-1 bg-white/5 border border-white/10 rounded text-gray-300">Process Improvement</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Works / Portfolio Slider Section -->
+    <section id="works" class="py-24 relative z-10 bg-dark-900 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 mb-12">
+            <div class="text-center">
+                <h2 class="text-sm font-display text-neon-purple tracking-[0.2em] mb-2">FEATURED WORKS</h2>
+                <h3 class="text-3xl md:text-4xl font-bold">実績・プロジェクト</h3>
+            </div>
+        </div>
+
+        <!-- Swiper Main Container -->
+        <div class="swiper works-slider w-full pb-16">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide relative w-[90%] md:w-[75%] lg:w-[60%] max-w-4xl group rounded-2xl overflow-hidden cursor-pointer shadow-[0_0_30px_rgba(0,0,0,0.8)] border border-white/10">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-10"></div>
+                    <!-- 確実に表示されるプレースホルダー画像 -->
+                    <img src="https://placehold.co/1200x800/141414/00f3ff?text=Trading+System+Project" alt="Trading System" class="w-full h-[50vh] md:h-[60vh] object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute bottom-0 left-0 w-full p-8 md:p-12 z-20">
+                        <div class="flex gap-2 mb-4">
+                            <span class="text-xs font-bold px-3 py-1 bg-neon-cyan text-black rounded">Python / MQL5</span>
+                            <span class="text-xs font-bold px-3 py-1 bg-dark-800 text-white border border-gray-600 rounded">Trading Bot</span>
+                        </div>
+                        <h4 class="text-2xl md:text-4xl font-bold mb-4 text-white group-hover:text-neon-cyan transition-colors">MT5 自動売買・コピートレード基盤</h4>
+                        <p class="text-gray-300 text-sm md:text-base max-w-3xl">
+                            PythonとMetaTrader5 APIを活用した自動売買ボットの開発。ボラティリティ検知による緊急損切り機能や、複数口座連携を見据えた堅牢なアーキテクチャ設計を実施。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="swiper-slide relative w-[90%] md:w-[75%] lg:w-[60%] max-w-4xl group rounded-2xl overflow-hidden cursor-pointer shadow-[0_0_30px_rgba(0,0,0,0.8)] border border-white/10">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-10"></div>
+                    <!-- 確実に表示されるプレースホルダー画像 -->
+                    <img src="https://placehold.co/1200x800/141414/bc13fe?text=BPO+Management+Project" alt="BPO Analytics" class="w-full h-[50vh] md:h-[60vh] object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute bottom-0 left-0 w-full p-8 md:p-12 z-20">
+                        <div class="flex gap-2 mb-4">
+                            <span class="text-xs font-bold px-3 py-1 bg-neon-purple text-white rounded">Management</span>
+                            <span class="text-xs font-bold px-3 py-1 bg-dark-800 text-white border border-gray-600 rounded">BPO</span>
+                        </div>
+                        <h4 class="text-2xl md:text-4xl font-bold mb-4 text-white group-hover:text-neon-purple transition-colors">大規模コンタクトセンター 運用改善</h4>
+                        <p class="text-gray-300 text-sm md:text-base max-w-3xl">
+                            数千人規模のグローバルBPO拠点におけるプロセス最適化。データ分析に基づき、応答率の向上とオペレーターの離職率低下を同時に実現するマネジメントを遂行。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="swiper-slide relative w-[90%] md:w-[75%] lg:w-[60%] max-w-4xl group rounded-2xl overflow-hidden cursor-pointer shadow-[0_0_30px_rgba(0,0,0,0.8)] border border-white/10">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-10"></div>
+                    <!-- 確実に表示されるプレースホルダー画像 -->
+                    <img src="https://placehold.co/1200x800/141414/ff003c?text=AI+Automation+Tools" alt="AI Tools" class="w-full h-[50vh] md:h-[60vh] object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute bottom-0 left-0 w-full p-8 md:p-12 z-20">
+                        <div class="flex gap-2 mb-4">
+                            <span class="text-xs font-bold px-3 py-1 bg-neon-pink text-white rounded">Generative AI</span>
+                            <span class="text-xs font-bold px-3 py-1 bg-dark-800 text-white border border-gray-600 rounded">Automation</span>
+                        </div>
+                        <h4 class="text-2xl md:text-4xl font-bold mb-4 text-white group-hover:text-neon-pink transition-colors">生成AI活用による業務自動化</h4>
+                        <p class="text-gray-300 text-sm md:text-base max-w-3xl">
+                            Gemini等のLLMを組み込んだ社内向けマニュアル自動生成ツール群のプロトタイプ構築。専門知識のないスタッフでも即座に高精度の回答を得られる環境を整備。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Swiper Controls -->
+            <div class="swiper-pagination mt-8"></div>
+            <!-- Custom Navigation Buttons -->
+            <div class="absolute top-1/2 left-2 md:left-10 transform -translate-y-1/2 z-30 cursor-pointer swiper-button-prev-custom hover:text-neon-cyan transition-colors bg-black/50 p-2 md:p-3 rounded-full backdrop-blur-sm border border-white/10">
+                <i data-lucide="chevron-left" class="w-8 h-8"></i>
+            </div>
+            <div class="absolute top-1/2 right-2 md:right-10 transform -translate-y-1/2 z-30 cursor-pointer swiper-button-next-custom hover:text-neon-cyan transition-colors bg-black/50 p-2 md:p-3 rounded-full backdrop-blur-sm border border-white/10">
+                <i data-lucide="chevron-right" class="w-8 h-8"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section id="contact" class="py-24 relative z-10 border-t border-white/5 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]">
+        <div class="absolute inset-0 bg-gradient-to-b from-dark-900 to-black/90"></div>
+        <div class="max-w-4xl mx-auto px-6 relative z-20 text-center">
+            <i data-lucide="zap" class="w-16 h-16 text-neon-cyan mx-auto mb-6 drop-shadow-[0_0_15px_rgba(0,243,255,0.8)]"></i>
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">Let's Build Something Great.</h2>
+            <p class="text-xl text-gray-400 mb-10">
+                自動売買システムのロジック構築から、業務効率化のコンサルティングまで。<br>
+                自衛隊で培った「確実に任務を遂行する力」で、あなたのプロジェクトを成功に導きます。
+            </p>
+            
+            <div class="flex justify-center">
+                <a href="#" class="relative inline-flex items-center justify-center px-10 py-5 text-lg font-bold text-white transition-all duration-200 bg-neon-cyan/20 border-2 border-neon-cyan rounded-lg hover:bg-neon-cyan hover:text-black focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-neon-cyan group overflow-hidden shadow-[0_0_20px_rgba(0,243,255,0.3)] hover:shadow-[0_0_40px_rgba(0,243,255,0.6)]">
+                    <span class="absolute w-0 h-0 transition-all duration-500 ease-out bg-white rounded-full group-hover:w-56 group-hover:h-56 opacity-10"></span>
+                    <span class="relative flex items-center gap-2">
+                        ランサーズで相談・依頼する
+                        <i data-lucide="external-link" class="w-5 h-5"></i>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-white/10 bg-black text-center text-gray-500 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <p class="font-display tracking-widest text-sm mb-4 md:mb-0">&copy; 2026 TOMOKI TAKAHASHI. All Rights Reserved.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-neon-cyan transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-neon-cyan transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-neon-cyan transition-colors"><i data-lucide="mail" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize Libraries -->
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Initialize Swiper Slider (巨大画像スライダー)
+        const swiper = new Swiper('.works-slider', {
+            effect: 'coverflow',
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: 'auto',
+            loop: true,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            coverflowEffect: {
+                rotate: 20, // 少し傾ける
+                stretch: 0,
+                depth: 400, // 奥行きを強調
+                modifier: 1,
+                slideShadows: true,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next-custom',
+                prevEl: '.swiper-button-prev-custom',
+            },
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-black/90', 'backdrop-blur-lg');
+                nav.classList.remove('glass');
+            } else {
+                nav.classList.remove('bg-black/90', 'backdrop-blur-lg');
+                nav.classList.add('glass');
+            }
+        });
+
+        // Background Particle Animation Setup
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                // Randomly assign neon colors
+                const colors = ['#00f3ff', '#ff003c', '#bc13fe', '#ffffff'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width) this.x = 0;
+                else if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                else if (this.y < 0) this.y = canvas.height;
+            }
+
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            // Adjust number of particles based on screen size
+            const numParticles = Math.floor(window.innerWidth / 10);
+            for (let i = 0; i < numParticles; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                
+                // Draw connecting lines
+                for (let j = i; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 100) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = particles[i].color;
+                        ctx.globalAlpha = 1 - (distance / 100);
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                        ctx.globalAlpha = 1;
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+    </script>
+</body>
+</html>
